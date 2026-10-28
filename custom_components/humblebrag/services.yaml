@@ -1,0 +1,78 @@
+post:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: humblebrag
+    message:
+      required: true
+      example: "The heat pump and I have been on a journey."
+      selector:
+        text:
+          multiline: true
+    visibility:
+      selector:
+        select:
+          options:
+            - CONNECTIONS
+            - PUBLIC
+          translation_key: visibility
+    image_entity:
+      selector:
+        entity:
+          domain:
+            - camera
+            - image
+    alt_text:
+      selector:
+        text:
+
+brag:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: humblebrag
+    fact:
+      required: true
+      example: "The solar panels made 42 kWh today, a new record."
+      selector:
+        text:
+          multiline: true
+    style:
+      default: humblebrag
+      selector:
+        select:
+          options:
+            - humblebrag
+            - thought_leader
+            - grateful
+            - broetry
+            - plain
+          translation_key: style
+    ai_task_entity:
+      selector:
+        entity:
+          domain: ai_task
+    image_entity:
+      selector:
+        entity:
+          domain:
+            - camera
+            - image
+    alt_text:
+      selector:
+        text:
+    publish:
+      default: false
+      selector:
+        boolean:
+    visibility:
+      selector:
+        select:
+          options:
+            - CONNECTIONS
+            - PUBLIC
+          translation_key: visibility

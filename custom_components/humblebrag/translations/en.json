@@ -1,0 +1,138 @@
+{
+  "application_credentials": {
+    "description": "Create an app at [LinkedIn Developers]({developer_url}). Under **Auth**, add `{redirect_url}` as an authorized redirect URL, then copy the Client ID and Client Secret here. Posting needs an app with **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**; reading your activity needs a separate app with **Member Data Portability API (Member)**. Give each credential a name that says which app it is."
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "What is this LinkedIn app for?",
+        "menu_options": {
+          "post": "Let the house post as me",
+          "activity": "Tell the house about my LinkedIn activity (EEA and Switzerland only)"
+        }
+      },
+      "pick_implementation": {
+        "title": "Which LinkedIn app?"
+      },
+      "reauth_confirm": {
+        "title": "Sign in to LinkedIn again",
+        "description": "LinkedIn tokens only last 60 days. Sign in again to keep going."
+      }
+    },
+    "abort": {
+      "already_configured": "This LinkedIn account is already set up for this.",
+      "already_in_progress": "Setup is already in progress.",
+      "missing_credentials": "Add the LinkedIn app's credentials first.",
+      "missing_configuration": "Add the LinkedIn app's credentials first.",
+      "authorize_url_timeout": "Timed out generating the LinkedIn sign-in link.",
+      "no_url_available": "No URL available. Check your Home Assistant URL settings.",
+      "oauth_error": "LinkedIn returned something unexpected.",
+      "oauth_failed": "LinkedIn did not hand over a token.",
+      "oauth_timeout": "Timed out waiting for LinkedIn.",
+      "oauth_unauthorized": "LinkedIn refused the sign-in. Check that the app has the products this choice needs.",
+      "user_rejected_authorize": "Sign-in was cancelled.",
+      "linkedin_error": "LinkedIn refused the token: {error}",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "That is a different LinkedIn account from the one set up here."
+    },
+    "create_entry": {
+      "default": "Connected."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "visibility": "Who sees posts by default",
+          "scan_minutes": "Check for new activity every"
+        }
+      }
+    }
+  },
+  "selector": {
+    "visibility": {
+      "options": {
+        "CONNECTIONS": "My connections",
+        "PUBLIC": "Anyone"
+      }
+    },
+    "style": {
+      "options": {
+        "humblebrag": "Humblebrag",
+        "thought_leader": "Thought leader",
+        "grateful": "Humbled and grateful",
+        "broetry": "Broetry",
+        "plain": "Plain"
+      }
+    }
+  },
+  "entity": {
+    "notify": {
+      "post": { "name": "Post" }
+    },
+    "event": {
+      "activity": {
+        "name": "Activity",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "message_received": "Message received",
+              "message_sent": "Message sent",
+              "invitation_received": "Invitation received",
+              "invitation_sent": "Invitation sent",
+              "reaction": "Reaction",
+              "comment": "Comment",
+              "post": "Post",
+              "other": "Other"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "token_expires": { "name": "Sign-in expires" },
+      "message_received_24h": { "name": "Messages received (24 h)" },
+      "invitation_received_24h": { "name": "Invitations received (24 h)" },
+      "reaction_24h": { "name": "Reactions (24 h)" },
+      "comment_24h": { "name": "Comments (24 h)" },
+      "post_24h": { "name": "Posts (24 h)" },
+      "last_message_from": { "name": "Last message from" }
+    }
+  },
+  "services": {
+    "post": {
+      "name": "Post to LinkedIn",
+      "description": "Publishes a post as you. It goes live straight away.",
+      "fields": {
+        "config_entry_id": { "name": "LinkedIn account", "description": "The posting sign-in to use." },
+        "message": { "name": "Message", "description": "The post text. Up to 3000 characters; #hashtags work." },
+        "visibility": { "name": "Visibility", "description": "Defaults to the account's option." },
+        "image_entity": { "name": "Image", "description": "A camera or image entity to attach a snapshot from." },
+        "alt_text": { "name": "Alt text", "description": "Describes the image for screen readers." }
+      }
+    },
+    "brag": {
+      "name": "Humblebrag",
+      "description": "Has an AI task turn a dull fact about your home into a LinkedIn post. Returns the text; only publishes it when Publish is on.",
+      "fields": {
+        "config_entry_id": { "name": "LinkedIn account", "description": "The posting sign-in to use." },
+        "fact": { "name": "Fact", "description": "What happened, with the real numbers. The AI is told not to invent any." },
+        "style": { "name": "Style", "description": "How insufferable to be." },
+        "ai_task_entity": { "name": "AI task entity", "description": "Defaults to your preferred AI task entity." },
+        "image_entity": { "name": "Image", "description": "Shown to the AI and attached to the post." },
+        "alt_text": { "name": "Alt text", "description": "Describes the image for screen readers." },
+        "publish": { "name": "Publish", "description": "Off: just return the text (for an approval step). On: post it." },
+        "visibility": { "name": "Visibility", "description": "Defaults to the account's option." }
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": { "message": "No Humblebrag entry {entry_id}." },
+    "not_a_posting_entry": { "message": "That entry reads activity; pick a posting entry." },
+    "entry_not_loaded": { "message": "That LinkedIn entry is not loaded." },
+    "reauth_needed": { "message": "The LinkedIn sign-in has expired. Sign in again from the integration page." },
+    "linkedin_error": { "message": "LinkedIn said no: {error}" },
+    "no_ai_task": { "message": "Set up an AI Task integration first (Settings > Devices & services)." },
+    "empty_brag": { "message": "The AI task returned no text." }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "entity": {
+    "notify": { "post": { "default": "mdi:linkedin" } },
+    "event": { "activity": { "default": "mdi:linkedin" } },
+    "sensor": {
+      "message_received_24h": { "default": "mdi:message-text" },
+      "invitation_received_24h": { "default": "mdi:account-plus" },
+      "reaction_24h": { "default": "mdi:thumb-up" },
+      "comment_24h": { "default": "mdi:comment-text" },
+      "post_24h": { "default": "mdi:post" },
+      "last_message_from": { "default": "mdi:account-voice" }
+    }
+  },
+  "services": {
+    "post": { "service": "mdi:linkedin" },
+    "brag": { "service": "mdi:trophy" }
+  }
+}

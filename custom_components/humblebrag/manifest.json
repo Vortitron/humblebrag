@@ -1,0 +1,14 @@
+{
+  "domain": "humblebrag",
+  "name": "Humblebrag (LinkedIn)",
+  "after_dependencies": ["ai_task", "camera", "image"],
+  "codeowners": ["@Vortitron"],
+  "config_flow": true,
+  "dependencies": ["application_credentials"],
+  "documentation": "https://github.com/Vortitron/humblebrag",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Vortitron/humblebrag/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
