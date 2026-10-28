@@ -85,7 +85,7 @@ class OAuth2FlowHandler(
     async def async_step_reauth(
         self, entry_data: Mapping[str, Any]
     ) -> ConfigFlowResult:
-        """LinkedIn tokens expire after 60 days."""
+        """LinkedIn tokens expire (60 days for posting, a year for activity)."""
         self._kind = entry_data[CONF_KIND]
         return await self.async_step_reauth_confirm()
 

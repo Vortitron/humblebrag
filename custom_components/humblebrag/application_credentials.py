@@ -15,8 +15,9 @@ from .const import OAUTH2_AUTHORIZE, OAUTH2_TOKEN
 class LinkedInImplementation(AuthImplementation):
     """LinkedIn only issues refresh tokens to approved partners.
 
-    Self-serve tokens live 60 days and then the member signs in again, so a
-    missing refresh token means reauth rather than a KeyError.
+    Self-serve tokens live 60 days (posting) or a year (activity), then the
+    member signs in again, so a missing refresh token means reauth rather
+    than a KeyError.
     """
 
     async def _async_refresh_token(self, token: dict) -> dict:

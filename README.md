@@ -28,7 +28,7 @@ The rest is a joke, but a shareable one: `humblebrag.brag` has your AI turn a du
 | `notify.…_post` | `notify.send_message` publishes a post. The title becomes the first line. |
 | `humblebrag.post` | Post text, with an optional camera or image snapshot. Returns the post URL. |
 | `humblebrag.brag` | Turns a fact into a post with your [AI Task](https://www.home-assistant.io/integrations/ai_task/) entity. Styles: humblebrag, thought leader, humbled & grateful, broetry, plain. It **returns the text and does not post** unless you set `publish: true`. |
-| `sensor.…_sign_in_expires` | LinkedIn tokens last 60 days. Use this to remind yourself to sign in again. |
+| `sensor.…_sign_in_expires` | Posting tokens last 60 days. Use this to remind yourself to sign in again. |
 
 **Activity sign-in** (Member Data Portability, EEA and Switzerland only):
 
@@ -55,7 +55,7 @@ LinkedIn makes you create your own developer app, and the activity feed needs a 
 2. **Posting app.** At [linkedin.com/developers/apps](https://www.linkedin.com/developers/apps), create an app. It needs a company page you administer. Under **Products**, request **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**; both are approved instantly. Under **Auth**, add `https://my.home-assistant.io/redirect/oauth` as an authorized redirect URL.
 3. **Activity app (optional, EEA/CH).** Create a second app and choose the company page **[Member Data Portability (Member) Default Company](https://www.linkedin.com/company/member-data-portability-member-default-company)**. Request **Member Data Portability API (Member)**, and add the same redirect URL.
 4. In Home Assistant, go to **Settings → Devices & services → Add integration → Humblebrag**. Choose *Let the house post as me* or *Tell the house about my LinkedIn activity*. When asked, enter that app's Client ID and Secret, and give the credential a name that says which app it is.
-5. Every 60 days, Home Assistant asks you to sign in again. LinkedIn doesn't give self-serve apps refresh tokens.
+5. When a token runs out, Home Assistant asks you to sign in again. LinkedIn doesn't give self-serve apps refresh tokens. Posting tokens last 60 days; activity tokens last about a year.
 
 ## Examples
 

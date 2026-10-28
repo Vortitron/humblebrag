@@ -16,7 +16,7 @@
       },
       "reauth_confirm": {
         "title": "Sign in to LinkedIn again",
-        "description": "LinkedIn tokens only last 60 days. Sign in again to keep going."
+        "description": "Your LinkedIn sign-in has run out (posting lasts 60 days, activity about a year). Sign in again to keep going."
       }
     },
     "abort": {

@@ -58,7 +58,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: HumblebragConfigEntry) -
     oauth = config_entry_oauth2_flow.OAuth2Session(hass, entry, implementation)
 
     async def get_token() -> str:
-        # Raises ConfigEntryAuthFailed once the 60 days are up.
+        # Raises ConfigEntryAuthFailed once the token has run out.
         await oauth.async_ensure_token_valid()
         return oauth.token[CONF_ACCESS_TOKEN]
 

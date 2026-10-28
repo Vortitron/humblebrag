@@ -53,7 +53,7 @@ async def async_setup_entry(
 
 
 class TokenExpirySensor(HumblebragEntity, SensorEntity):
-    """When the 60-day token runs out, for a reminder automation."""
+    """When the token runs out, for a reminder automation."""
 
     _attr_translation_key = "token_expires"
     _attr_device_class = SensorDeviceClass.TIMESTAMP
